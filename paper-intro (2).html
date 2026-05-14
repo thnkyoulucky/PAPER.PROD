@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAPER.PROD — Enter</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'Space Mono',monospace;color:#0a0a0a}
+
+/* ════════════════════════════════════════
+   SCROLLING BACKGROUND
+════════════════════════════════════════ */
+#bg-scroll{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-around;
+  background:#fff;overflow:hidden;
+  transition:opacity 1.5s ease;
+}
+.sr{display:flex;width:max-content;white-space:nowrap;}
+.sr span{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  letter-spacing:0.28em;color:#111;padding:0 1.4rem;
+  flex-shrink:0;user-select:none;
+}
+.f1{animation:sl 32s linear infinite;opacity:0.09;}
+.f2{animation:sr 40s linear infinite;opacity:0.07;}
+.f3{animation:sl 26s linear infinite;opacity:0.10;}
+.f4{animation:sr 36s linear infinite;opacity:0.07;}
+.f5{animation:sl 42s linear infinite;opacity:0.08;}
+.f6{animation:sr 28s linear infinite;opacity:0.10;}
+.f7{animation:sl 38s linear infinite;opacity:0.07;}
+.f8{animation:sr 22s linear infinite;opacity:0.09;}
+.f9{animation:sl 44s linear infinite;opacity:0.08;}
+.f10{animation:sr 30s linear infinite;opacity:0.07;}
+.f11{animation:sl 34s linear infinite;opacity:0.09;}
+.f12{animation:sr 46s linear infinite;opacity:0.08;}
+@keyframes sl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* ════════════════════════════════════════
+   LANDING — TV STAGE
+════════════════════════════════════════ */
+#landing{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.8rem;transition:opacity 0.8s ease;
+}
+
+.pp-header{
+  font-family:'Bebas Neue',sans-serif;letter-spacing:0.45em;
+  font-size:clamp(0.65rem,1.2vw,0.9rem);color:rgba(0,0,0,0.3);
+  animation:fadeUp 1s ease 0.3s both;
+}
+
+/* ─── TOSHIBA CRT/VCR COMBO ─── */
+.tv-scene{
+  position:relative;
+  animation:tvFloat 5s ease-in-out infinite, fadeUp 1s ease 0.7s both;
+  filter:drop-shadow(0 40px 80px rgba(0,0,0,0.2)) drop-shadow(0 10px 20px rgba(0,0,0,0.12));
+  cursor:pointer;
+}
+@keyframes tvFloat{0%,100%{transform:translateY(0) rotate(-0.2deg)}50%{transform:translateY(-12px) rotate(0.2deg)}}
+
+.tv-unit{
+  width:min(400px,82vw);
+  background:linear-gradient(175deg, #3c3c3c 0%, #262626 35%, #1c1c1c 100%);
+  border-radius:16px 16px 10px 10px;
+  border:2.5px solid #4a4a4a;
+  overflow:hidden;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.1),
+    inset 0 -3px 0 rgba(0,0,0,0.6),
+    inset 3px 0 0 rgba(255,255,255,0.04),
+    inset -3px 0 0 rgba(0,0,0,0.5);
+}
+
+/* CRT BEZEL */
+.tv-bezel{
+  background:#1a1a1a;margin:14px 14px 0;border-radius:8px;padding:12px;
+  box-shadow:inset 0 0 0 2px #111, inset 0 4px 20px rgba(0,0,0,0.9);
+}
+
+/* THE SCREEN */
+.tv-screen{
+  width:100%;aspect-ratio:4/3;
+  background:radial-gradient(ellipse at center, #0f0f0f 0%, #050505 100%);
+  border-radius:8px;position:relative;overflow:hidden;cursor:pointer;
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.95),
+    inset 0 0 20px rgba(0,0,0,0.8);
+  border:2px solid #080808;
+}
+
+/* CRT glass curvature shine */
+.screen-shine{
+  position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:
+    radial-gradient(ellipse 55% 42% at 28% 22%, rgba(255,255,255,0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 22% at 72% 74%, rgba(255,255,255,0.04) 0%, transparent 55%);
+}
+.screen-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 88% 82% at 50% 50%, transparent 45%, rgba(0,0,0,0.85) 100%);
+}
+.screen-scanlines{
+  position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);
+}
+.screen-inner{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.screen-blink{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(0.75rem,2vw,1.1rem);
+  letter-spacing:0.35em;color:rgba(140,200,140,0.45);
+  animation:blinkPulse 2.2s ease-in-out infinite;
+}
+.screen-hint{font-size:0.38rem;letter-spacing:0.28em;color:rgba(100,140,100,0.25);margin-top:0.4rem;}
+@keyframes blinkPulse{0%,100%{opacity:0.3}50%{opacity:0.8}}
+
+.screen-static{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 0.3s;}
+.screen-brand-reveal{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+}
+.sbr-main{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,4.5vw,2.6rem);
+  letter-spacing:0.14em;color:#fff;
+  text-shadow:0 0 20px rgba(255,255,255,0.7),0 0 60px rgba(180,255,180,0.3),0 0 100px rgba(100,200,100,0.15);
+}
+.sbr-sub{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:clamp(0.5rem,1.2vw,0.8rem);color:rgba(255,255,255,0.4);margin-top:0.4rem;
+}
+.crt-flash{position:absolute;inset:0;z-index:10;background:#fff;opacity:0;pointer-events:none;}
+
+/* TOSHIBA NAME PLATE */
+.tv-nameplate{
+  background:linear-gradient(180deg,#202020,#181818);
+  padding:6px 0 5px;text-align:center;
+  border-top:1px solid #2e2e2e;border-bottom:1px solid #0f0f0f;
+}
+.tv-brand-text{
+  font-family:'Space Mono',monospace;font-weight:700;font-size:clamp(0.65rem,1.5vw,0.88rem);
+  letter-spacing:0.42em;color:#bebebe;text-transform:uppercase;
+}
+
+/* VCR SECTION */
+.vcr{background:linear-gradient(180deg,#1e1e1e,#171717);border-top:1px solid #2a2a2a;}
+
+.vcr-slot-area{padding:7px 14px 0;display:flex;align-items:center;gap:8px;}
+.vcr-tape-slot{
+  flex:1;height:20px;
+  background:linear-gradient(180deg,#080808,#111);
+  border:1.5px solid #0a0a0a;border-radius:3px;
+  box-shadow:inset 0 3px 8px rgba(0,0,0,0.95), inset 0 -1px 0 rgba(255,255,255,0.03);
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.vcr-tape-slot::after{
+  content:'VHS';position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-size:0.25rem;letter-spacing:0.22em;color:rgba(255,255,255,0.1);
+}
+.vcr-clock{
+  width:54px;height:20px;background:#080e08;border:1px solid #162016;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-size:0.5rem;
+  color:#28a028;letter-spacing:0.08em;
+  text-shadow:0 0 8px rgba(40,160,40,0.8);
+  box-shadow:inset 0 0 8px rgba(0,60,0,0.5);
+}
+.vcr-sub-label{
+  padding:2px 14px 3px;
+  font-size:0.26rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(200,200,200,0.2);
+}
+.vcr-btns{
+  padding:5px 12px 10px;display:flex;align-items:center;gap:4px;
+}
+.btn{
+  height:8px;border-radius:1.5px;
+  background:linear-gradient(180deg,#383838,#262626);
+  border:1px solid #181818;
+  box-shadow:0 1px 0 rgba(255,255,255,0.06);
+  cursor:pointer;flex-shrink:0;
+}
+.btn:hover{background:linear-gradient(180deg,#484848,#363636);}
+.btn.w20{width:20px;}.btn.w14{width:14px;}.btn.w10{width:10px;}.btn.w8{width:8px;}
+.btn.rnd{border-radius:50%;height:10px;width:10px;}
+.btn.grn{background:linear-gradient(180deg,#3a5a3a,#243a24);}
+.btn-gap{flex:1;}
+.vcr-led{
+  width:5px;height:5px;border-radius:50%;background:#142014;
+  transition:all 0.4s;
+}
+.vcr-led.on{background:#40e040;box-shadow:0 0 8px rgba(64,224,64,0.9),0 0 16px rgba(64,224,64,0.4);}
+
+/* Power cable */
+.tv-cable{
+  position:absolute;left:-16px;bottom:30px;
+  width:14px;height:70px;
+  border-left:3.5px solid #141414;border-bottom:3.5px solid #141414;
+  border-radius:0 0 0 8px;pointer-events:none;
+}
+
+/* Click pulse ring on screen */
+.screen-click-hint{
+  position:absolute;bottom:12px;right:12px;z-index:7;
+  width:28px;height:28px;border-radius:50%;
+  border:1.5px solid rgba(140,200,140,0.4);
+  animation:pingRing 2s ease-out infinite;
+}
+@keyframes pingRing{0%{transform:scale(1);opacity:0.5}100%{transform:scale(1.8);opacity:0}}
+
+/* click hint text */
+.enter-cue{
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  animation:fadeUp 1s ease 2s both;cursor:pointer;
+}
+.enter-cue-text{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(0,0,0,0.25);}
+.enter-cue-arrow{
+  width:16px;height:16px;
+  border-right:1.5px solid rgba(0,0,0,0.18);border-bottom:1.5px solid rgba(0,0,0,0.18);
+  transform:rotate(45deg);
+  animation:arrowBounce 2s ease-in-out 2.5s infinite;
+}
+@keyframes arrowBounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════════
+   GATE MODAL
+════════════════════════════════════════ */
+#gate{
+  position:fixed;inset:0;z-index:80;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(250,250,250,0.88);backdrop-filter:blur(22px) saturate(0.9);
+}
+#gate.open{display:flex;}
+.gate-panel{
+  width:min(460px,90vw);background:#fff;border:1px solid #e0e0e0;
+  padding:2.8rem;position:relative;
+  animation:gateRise 0.55s cubic-bezier(0.16,1,0.3,1) both;
+  box-shadow:0 24px 80px rgba(0,0,0,0.08);
+}
+@keyframes gateRise{from{opacity:0;transform:translateY(24px) scale(0.95)}to{opacity:1;transform:none}}
+.g-tape-icon{
+  width:48px;height:30px;background:#1a1a1a;border-radius:3px;margin-bottom:1.4rem;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.g-tape-icon::before,.g-tape-icon::after{
+  content:'';position:absolute;width:10px;height:10px;border-radius:50%;
+  background:#333;border:2px solid #555;
+}
+.g-tape-icon::before{left:6px;}.g-tape-icon::after{right:6px;}
+.g-eyebrow{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:#bbb;margin-bottom:0.3rem;}
+.g-title{
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;
+  letter-spacing:0.04em;line-height:0.9;color:#0a0a0a;margin-bottom:1rem;
+}
+.g-desc{font-size:0.62rem;line-height:1.9;letter-spacing:0.04em;color:#999;margin-bottom:1.8rem;}
+.g-input{
+  width:100%;padding:0.85rem 0;
+  border:none;border-bottom:1.5px solid #ddd;
+  font-family:'Space Mono',monospace;font-size:0.78rem;color:#0a0a0a;
+  background:transparent;outline:none;display:block;margin-bottom:1.2rem;
+  transition:border-color 0.2s;
+}
+.g-input:focus{border-bottom-color:#0a0a0a;}
+.g-input::placeholder{color:#ccc;}
+.g-err{font-size:0.55rem;letter-spacing:0.08em;color:#c0392b;margin:-0.8rem 0 0.8rem;display:none;}
+.g-check{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1.8rem;cursor:pointer;}
+.g-check input{margin-top:2px;accent-color:#0a0a0a;width:13px;height:13px;flex-shrink:0;}
+.g-check-text{font-size:0.58rem;letter-spacing:0.04em;line-height:1.8;color:#999;}
+.g-check-text u{color:#0a0a0a;cursor:pointer;}
+.g-submit{
+  width:100%;padding:1rem;background:#0a0a0a;color:#fff;border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.22em;
+  cursor:pointer;transition:background 0.2s;
+}
+.g-submit:hover{background:#222;}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+/* ════════════════════════════════════════
+   THREE.JS CANVAS
+════════════════════════════════════════ */
+#three-canvas{
+  position:fixed;inset:0;z-index:20;
+  pointer-events:none;opacity:0;
+  transition:opacity 0.5s ease;
+}
+
+/* ════════════════════════════════════════
+   CINEMATIC SEQUENCE OVERLAY
+════════════════════════════════════════ */
+#cinema{
+  position:fixed;inset:0;z-index:60;
+  background:#000;opacity:0;pointer-events:none;
+  transition:opacity 0.8s ease;
+  overflow:hidden;
+}
+#cinema.show{opacity:1;}
+
+/* ── DARK ROOM ── */
+#dark-room{
+  position:absolute;inset:0;perspective:900px;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;transition:opacity 1.2s ease;
+}
+
+/* Room floor */
+.room-floor{
+  position:absolute;bottom:0;left:0;right:0;height:45%;
+  background:linear-gradient(180deg,#0a0a0a 0%,#111 50%,#0d0d0d 100%);
+  transform-origin:bottom center;
+  transform:perspective(600px) rotateX(55deg) scaleY(1.6);
+}
+.floor-line{
+  position:absolute;width:100%;height:1px;background:rgba(255,255,255,0.03);
+}
+
+/* TV in dark room */
+.room-tv-wrap{
+  position:absolute;bottom:28%;left:50%;transform:translateX(-50%);
+  width:min(280px,50vw);
+  transform-origin:bottom center;
+}
+.room-tv-body{
+  background:linear-gradient(175deg,#2e2e2e,#1a1a1a);
+  border-radius:10px 10px 6px 6px;border:2px solid #333;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,0.8),0 0 80px rgba(0,0,0,0.6);
+}
+.room-tv-screen{
+  width:100%;aspect-ratio:4/3;
+  background:#000;position:relative;overflow:hidden;
+}
+.room-screen-glow{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;z-index:2;
+}
+.room-screen-static{
+  position:absolute;inset:0;z-index:1;opacity:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+.room-screen-scanlines{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.18) 2px,rgba(0,0,0,0.18) 4px);
+}
+.room-tv-vcr{
+  background:#161616;padding:4px 10px 7px;
+  border-top:1px solid #222;
+}
+.room-vcr-slot{
+  width:100%;height:13px;background:#080808;border-radius:2px;
+  border:1px solid #0a0a0a;margin-bottom:4px;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.9);
+  position:relative;overflow:hidden;
+}
+.room-vcr-btns{display:flex;gap:3px;}
+.rb{height:6px;background:#282828;border-radius:1px;border:1px solid #111;}
+.rb.w14{width:14px;}.rb.w10{width:10px;}.rb.w7{width:7px;}
+.room-vcr-led{width:4px;height:4px;border-radius:50%;background:#0f1f0f;margin-left:auto;transition:all 0.4s;}
+.room-vcr-led.on{background:#40e040;box-shadow:0 0 6px rgba(64,224,64,0.9);}
+
+/* ── PROJECTION BEAM ── */
+.projection-wrap{
+  position:absolute;
+  bottom:calc(28% + min(140px,25vw));
+  left:50%;transform:translateX(-50%);
+  width:100%;display:flex;justify-content:center;
+  opacity:0;transition:opacity 1s ease;pointer-events:none;
+}
+.proj-beam{
+  width:min(600px,90vw);
+  height:200px;
+  background:linear-gradient(180deg,
+    rgba(200,220,255,0.0) 0%,
+    rgba(200,220,255,0.04) 30%,
+    rgba(200,230,255,0.09) 60%,
+    rgba(210,235,255,0.18) 85%,
+    rgba(220,240,255,0.28) 100%
+  );
+  clip-path:polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+  filter:blur(8px);
+}
+/* Dust particles in beam */
+.proj-dust{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 80%, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size:20px 20px;
+  animation:dustFloat 4s ease-in-out infinite;
+}
+@keyframes dustFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}
+
+/* ── WALL PROJECTION ── */
+.wall-projection{
+  position:absolute;
+  top:4%;left:50%;transform:translateX(-50%);
+  width:min(680px,88vw);
+  background:rgba(0,0,0,0);
+  opacity:0;transition:opacity 1.4s ease;
+}
+.wall-surface{
+  width:100%;
+  aspect-ratio:16/7;
+  background:linear-gradient(135deg,#0e0e10 0%,#0c0c0e 100%);
+  position:relative;overflow:hidden;border-radius:4px;
+  box-shadow:0 0 80px rgba(180,210,255,0.08), 0 0 160px rgba(180,210,255,0.04);
+}
+/* Projected light fill */
+.wall-light{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(180,210,255,0.12) 0%, transparent 70%);
+  animation:wallFlicker 0.12s steps(1) infinite;
+}
+@keyframes wallFlicker{0%{opacity:0.85}33%{opacity:1}66%{opacity:0.9}100%{opacity:0.95}}
+/* Wall scanlines */
+.wall-scanlines{
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.2) 3px,rgba(0,0,0,0.2) 6px);
+}
+/* Film grain */
+.wall-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:0.18;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.6'/%3E%3C/svg%3E");
+  animation:grainShift 0.08s steps(1) infinite;
+}
+@keyframes grainShift{0%{background-position:0 0}25%{background-position:-40px 20px}50%{background-position:20px -30px}75%{background-position:-20px -10px}100%{background-position:30px 15px}}
+/* Projected content */
+.wall-content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:2;
+}
+.wall-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,8vw,5.5rem);letter-spacing:0.12em;
+  color:rgba(220,235,255,0.92);
+  text-shadow:
+    0 0 20px rgba(200,225,255,0.6),
+    0 0 50px rgba(180,210,255,0.3),
+    0 0 100px rgba(160,200,255,0.15);
+  opacity:0;transform:scaleY(1.03);
+}
+.wall-sub{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:clamp(0.7rem,2vw,1.2rem);
+  color:rgba(200,220,255,0.4);
+  margin-top:0.4rem;letter-spacing:0.1em;
+  opacity:0;
+}
+.wall-code{
+  font-family:'Space Mono',monospace;font-size:clamp(0.4rem,1vw,0.6rem);
+  letter-spacing:0.28em;color:rgba(150,190,220,0.35);
+  margin-top:1.2rem;text-transform:uppercase;opacity:0;
+}
+/* VHS tracking glitch line */
+.wall-glitch{
+  position:absolute;height:2px;width:100%;
+  background:rgba(200,230,255,0.15);
+  top:30%;pointer-events:none;z-index:3;
+  animation:glitchMove 3s ease-in-out infinite;
+}
+.wall-glitch2{
+  position:absolute;height:1px;width:100%;
+  background:rgba(200,230,255,0.1);
+  top:70%;pointer-events:none;z-index:3;
+  animation:glitchMove2 4.5s ease-in-out infinite;
+}
+@keyframes glitchMove{0%,100%{top:15%;opacity:0.3}30%{top:45%;opacity:0.6}60%{top:25%;opacity:0.2}80%{top:60%;opacity:0.5}}
+@keyframes glitchMove2{0%,100%{top:70%;opacity:0.2}40%{top:30%;opacity:0.4}70%{top:80%;opacity:0.3}}
+/* TV light scatter on ceiling */
+.room-ceiling-glow{
+  position:absolute;top:0;left:0;right:0;height:28%;
+  background:radial-gradient(ellipse 50% 80% at 50% 0%, rgba(160,200,255,0.05) 0%, transparent 80%);
+  pointer-events:none;opacity:0;transition:opacity 1.5s ease;
+}
+
+/* Film bar wipe at very top */
+.film-bar{
+  position:absolute;top:0;left:0;right:0;
+  height:28px;background:rgba(0,0,0,0.7);
+  display:flex;align-items:center;padding:0 20px;gap:16px;
+  font-family:'Space Mono',monospace;font-size:0.38rem;
+  letter-spacing:0.2em;color:rgba(255,255,255,0.2);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  opacity:0;
+}
+.film-bar-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,100,100,0.6);}
+.film-bar-dot2{width:5px;height:5px;border-radius:50%;background:rgba(100,255,100,0.4);}
+
+/* Cinema message text */
+#cinema-msg{
+  position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(0.9rem,2vw,1.3rem);
+  letter-spacing:0.3em;color:rgba(255,255,255,0.5);
+  white-space:nowrap;opacity:0;transition:opacity 0.4s;
+  text-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ════════════════════════════════════════
+   MAIN SITE
+════════════════════════════════════════ */
+#main-site{
+  position:fixed;inset:0;z-index:90;
+  background:#fff;opacity:0;pointer-events:none;
+  overflow-y:auto;transition:opacity 1s ease;
+}
+#main-site.visible{opacity:1;pointer-events:all;}
+
+.s-nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid #ebebeb;
+}
+.s-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.18em;color:#0a0a0a;text-decoration:none;}
+.s-links{display:flex;gap:2rem;list-style:none;}
+.s-links a{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:#aaa;text-decoration:none;transition:color 0.2s;}
+.s-links a:hover{color:#0a0a0a;}
+
+.s-dash{padding:5rem 3rem 4rem;min-height:calc(100vh - 64px);position:relative;overflow:hidden;}
+
+/* Dashboard scrolling bg */
+.s-dash-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;opacity:0.045;}
+
+.s-welcome-eye{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:#bbb;margin-bottom:0.5rem;}
+.s-welcome{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,9vw,7rem);line-height:0.88;color:#0a0a0a;
+  margin-bottom:3.5rem;
+  animation:slideUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;position:relative;z-index:2;}
+.o-card{
+  background:#fff;border:1px solid #eee;padding:1.7rem;
+  cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;
+  animation:cardIn 0.7s cubic-bezier(0.16,1,0.3,1) both;
+}
+.o-card:nth-child(2){animation-delay:.09s}
+.o-card:nth-child(3){animation-delay:.18s}
+.o-card:nth-child(4){animation-delay:.27s}
+.o-card:nth-child(5){animation-delay:.36s}
+.o-card:nth-child(6){animation-delay:.45s}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.o-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,0.06);}
+.o-num{font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;color:#ccc;margin-bottom:0.4rem;}
+.o-name{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;color:#0a0a0a;margin-bottom:0.7rem;}
+.o-status{display:inline-block;font-size:0.48rem;letter-spacing:0.16em;text-transform:uppercase;padding:.26rem .7rem;border:1px solid;margin-bottom:.9rem;}
+.st-s{color:#267a26;border-color:#267a26;background:rgba(38,122,38,.04);}
+.st-p{color:#7a5500;border-color:#7a5500;background:rgba(122,85,0,.04);}
+.st-d{color:#bbb;border-color:#e0e0e0;}
+.o-price{font-size:0.73rem;font-weight:700;color:#0a0a0a;}
+.o-date{font-size:0.5rem;letter-spacing:0.1em;color:#ccc;margin-top:.3rem;}
+.o-new{border-style:dashed!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;min-height:150px;}
+.o-new-label{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:#ccc;}
+.o-new-cta{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.1em;color:#0a0a0a;}
+
+/* Floating mannequins */
+.dash-m{position:absolute;opacity:0.055;pointer-events:none;}
+.dm1{right:1%;top:6%;width:13vw;animation:mf 7s ease-in-out infinite;}
+.dm2{right:16%;bottom:4%;width:9vw;animation:mf 9s ease-in-out infinite;animation-delay:-4s;}
+@keyframes mf{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+</style>
+</head>
+<body>
+
+<!-- ════ SCROLLING BG ════ -->
+<div id="bg-scroll">
+  <div class="sr f1">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f2">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f3">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f4">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f5">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f6">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f7">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f8">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f9">  <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f10"> <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f11"> <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+  <div class="sr f12"> <span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+</div>
+
+<!-- ════ THREE.JS CANVAS (VHS) ════ -->
+<canvas id="three-canvas"></canvas>
+
+<!-- ════ LANDING ════ -->
+<div id="landing">
+  <p class="pp-header">PAPER.PROD — SS 2025 — LIMITED DROP</p>
+
+  <div class="tv-scene" id="tv-scene">
+    <div class="tv-cable"></div>
+    <div class="tv-unit">
+      <!-- CRT Screen Bezel -->
+      <div class="tv-bezel">
+        <div class="tv-screen" id="tv-screen" onclick="openGate()">
+          <!-- Screen layers -->
+          <div class="screen-static" id="screen-static"></div>
+          <div class="screen-inner" id="screen-inner">
+            <span class="screen-blink">INSERT TAPE</span>
+            <span class="screen-hint">click to access your archive</span>
+          </div>
+          <div class="screen-brand-reveal" id="screen-brand">
+            <div class="sbr-main">PAPER.PROD</div>
+            <div class="sbr-sub">SS 2025 · Your Archive Awaits</div>
+          </div>
+          <div class="crt-flash" id="crt-flash"></div>
+          <div class="screen-vignette"></div>
+          <div class="screen-shine"></div>
+          <div class="screen-scanlines"></div>
+          <div class="screen-click-hint"></div>
+        </div>
+      </div>
+
+      <!-- Nameplate -->
+      <div class="tv-nameplate">
+        <span class="tv-brand-text">Toshiba</span>
+      </div>
+
+      <!-- VCR -->
+      <div class="vcr">
+        <div class="vcr-slot-area">
+          <div class="vcr-tape-slot" id="vcr-slot" onclick="openGate()"></div>
+          <div class="vcr-clock" id="vcr-clock">12:00</div>
+        </div>
+        <div class="vcr-sub-label">AUTO CLOCK SET · HI-FI STEREO · 4-HEAD VCR</div>
+        <div class="vcr-btns">
+          <div class="btn rnd"></div>
+          <div style="width:3px"></div>
+          <div class="btn w14"></div>
+          <div class="btn w14 grn"></div>
+          <div class="btn w14"></div>
+          <div class="btn w14"></div>
+          <div class="btn w10"></div>
+          <div class="btn-gap"></div>
+          <div class="btn w10"></div>
+          <div style="width:3px"></div>
+          <div class="btn w8"></div>
+          <div class="btn w8"></div>
+          <div style="width:4px"></div>
+          <div class="vcr-led" id="vcr-led"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enter-cue" onclick="openGate()">
+    <span class="enter-cue-text">Click the TV to enter</span>
+    <div class="enter-cue-arrow"></div>
+  </div>
+</div>
+
+<!-- ════ GATE ════ -->
+<div id="gate">
+  <div class="gate-panel" id="gate-panel">
+    <div class="g-tape-icon"></div>
+    <div class="g-eyebrow">paper.prod — access required</div>
+    <div class="g-title">Load<br>Your Tape</div>
+    <p class="g-desc">Enter your email and confirm your age. Once verified, your tape will load and grant you access to your personal archive.</p>
+    <input class="g-input" id="g-email" type="email" placeholder="your@email.com" autocomplete="email">
+    <p class="g-err" id="g-err">Please enter a valid email and confirm your age.</p>
+    <label class="g-check">
+      <input type="checkbox" id="g-age">
+      <span class="g-check-text">I confirm I am 18 years or older and agree to the <u>Terms of Access</u> and <u>Privacy Policy</u> of PAPER.PROD.</span>
+    </label>
+    <button class="g-submit" onclick="submitGate()">Insert Tape →</button>
+  </div>
+</div>
+
+<!-- ════ CINEMA SEQUENCE ════ -->
+<div id="cinema">
+  <!-- Film bar at top -->
+  <div class="film-bar" id="film-bar">
+    <div class="film-bar-dot"></div>
+    <div class="film-bar-dot2"></div>
+    <span>PAPER.PROD · VHS · SS2025 · ARCHIVAL COPY · MASTER</span>
+    <span style="margin-left:auto;">TC 00:00:00:00</span>
+  </div>
+
+  <!-- Wall projection area -->
+  <div class="wall-projection" id="wall-proj">
+    <div class="wall-surface">
+      <div class="wall-light"></div>
+      <div class="wall-glitch"></div>
+      <div class="wall-glitch2"></div>
+      <div class="wall-content">
+        <div class="wall-brand" id="wall-brand">PAPER.PROD</div>
+        <div class="wall-sub" id="wall-sub">SS 2025 — Limited Archive</div>
+        <div class="wall-code" id="wall-code">VHS · MASTERED IN JOHANNESBURG · STRUCTURED SILENCE</div>
+      </div>
+      <div class="wall-scanlines"></div>
+      <div class="wall-grain"></div>
+    </div>
+  </div>
+
+  <!-- Projection beam -->
+  <div class="projection-wrap" id="proj-beam-wrap">
+    <div class="proj-beam">
+      <div class="proj-dust"></div>
+    </div>
+  </div>
+
+  <!-- Ceiling glow from TV -->
+  <div class="room-ceiling-glow" id="room-ceiling"></div>
+
+  <!-- Dark room with TV -->
+  <div id="dark-room">
+    <div class="room-floor">
+      <div class="floor-line" style="top:20%"></div>
+      <div class="floor-line" style="top:40%"></div>
+      <div class="floor-line" style="top:60%"></div>
+      <div class="floor-line" style="top:80%"></div>
+    </div>
+
+    <div class="room-tv-wrap" id="room-tv">
+      <div class="room-tv-body">
+        <div class="room-tv-screen" id="room-tv-screen">
+          <div class="room-screen-static" id="room-static"></div>
+          <div class="room-screen-glow" id="room-glow">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(0.9rem,3vw,1.8rem);letter-spacing:0.12em;color:#fff;text-shadow:0 0 20px rgba(200,255,200,0.6);">PAPER.PROD</div>
+          </div>
+          <div class="room-screen-scanlines"></div>
+        </div>
+        <div class="room-tv-vcr">
+          <div class="room-vcr-slot" id="room-slot"></div>
+          <div style="height:3px"></div>
+          <div class="room-vcr-btns">
+            <div class="rb w14"></div><div class="rb w14"></div>
+            <div class="rb w14"></div><div class="rb w10"></div>
+            <div class="rb w7"></div>
+            <div class="room-vcr-led" id="room-led"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cinema-msg"></div>
+</div>
+
+<!-- ════ MAIN SITE ════ -->
+<div id="main-site">
+  <nav class="s-nav">
+    <a href="#" class="s-logo">PAPER.PROD</a>
+    <ul class="s-links">
+      <li><a href="#">Orders</a></li>
+      <li><a href="#">Collection</a></li>
+      <li><a href="#">Lookbook</a></li>
+      <li><a href="#">Account</a></li>
+    </ul>
+  </nav>
+  <div class="s-dash">
+    <div class="s-dash-bg">
+      <div class="sr f1"><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+      <div class="sr f3"><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+      <div class="sr f5"><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span><span>PAPER.PROD</span></div>
+    </div>
+
+    <!-- Mannequins -->
+    <div class="dash-m dm1">
+      <svg viewBox="0 0 140 380" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="58" rx="22" ry="26" fill="#fff" stroke="#d8d8d8" stroke-width="1.2"/>
+        <rect x="60" y="81" width="20" height="18" rx="5" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M40 98 Q48 86 62 84 L78 84 Q92 86 100 98 L103 222 Q70 229 37 222Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M40 100 Q24 114 18 148 Q14 170 16 196 Q18 206 28 202 Q36 198 37 188 Q39 164 41 140 Q43 116 49 102Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M100 100 Q116 114 122 148 Q126 170 124 196 Q122 206 112 202 Q104 198 103 188 Q101 164 99 140 Q97 116 91 102Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M52 220 Q48 272 46 328 Q45 343 49 347 Q56 352 63 347 Q67 342 68 328 Q70 272 71 220Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M88 220 Q92 272 94 328 Q95 343 91 347 Q84 352 77 347 Q73 342 72 328 Q70 272 69 220Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="dash-m dm2">
+      <svg viewBox="0 0 140 380" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="58" rx="22" ry="26" fill="#fff" stroke="#d8d8d8" stroke-width="1.2"/>
+        <rect x="60" y="81" width="20" height="18" rx="5" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M40 98 Q48 86 62 84 L78 84 Q92 86 100 98 L103 222 Q70 229 37 222Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M40 100 Q24 114 18 148 Q14 170 16 196 Q18 206 28 202 Q36 198 37 188 Q39 164 41 140 Q43 116 49 102Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M100 100 Q116 114 122 148 Q126 170 124 196 Q122 206 112 202 Q104 198 103 188 Q101 164 99 140 Q97 116 91 102Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M52 220 Q48 272 46 328 Q45 343 49 347 Q56 352 63 347 Q67 342 68 328 Q70 272 71 220Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+        <path d="M88 220 Q92 272 94 328 Q95 343 91 347 Q84 352 77 347 Q73 342 72 328 Q70 272 69 220Z" fill="#fff" stroke="#d8d8d8" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <p class="s-welcome-eye">Your Archive — SS 2025</p>
+    <h2 class="s-welcome">Welcome<br>Back.</h2>
+    <div class="orders">
+      <div class="o-card"><p class="o-num">Order #PP-0041</p><p class="o-name">The Archive Blazer</p><span class="o-status st-s">Shipped</span><p class="o-price">R 3,400</p><p class="o-date">Placed 22 Apr 2025</p></div>
+      <div class="o-card"><p class="o-num">Order #PP-0038</p><p class="o-name">Terrain Cargo Set</p><span class="o-status st-d">Delivered</span><p class="o-price">R 2,950</p><p class="o-date">Placed 14 Apr 2025</p></div>
+      <div class="o-card"><p class="o-num">Order #PP-0035</p><p class="o-name">Fold Overcoat — Ecru</p><span class="o-status st-p">Processing</span><p class="o-price">R 5,200</p><p class="o-date">Placed 8 Apr 2025</p></div>
+      <div class="o-card"><p class="o-num">Order #PP-0031</p><p class="o-name">Silence Tee × 2</p><span class="o-status st-d">Delivered</span><p class="o-price">R 1,600</p><p class="o-date">Placed 1 Apr 2025</p></div>
+      <div class="o-card"><p class="o-num">Order #PP-0028</p><p class="o-name">Pleat Theory Skirt</p><span class="o-status st-d">Delivered</span><p class="o-price">R 2,200</p><p class="o-date">Placed 20 Mar 2025</p></div>
+      <div class="o-card o-new"><span class="o-new-label">Explore New Drops</span><span class="o-new-cta">SS 2025 →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W = ()=>innerWidth, H = ()=>innerHeight;
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ═══════════════════════════════════════
+   THREE.JS — REALISTIC VHS TAPE
+   Based on real VHS photo: matte black body,
+   two reels, clear window, center label
+═══════════════════════════════════════ */
+const cvs = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({canvas:cvs, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(W(),H());
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W()/H(), 0.1, 100);
+cam.position.set(0, 0, 7);
+
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+const key = new THREE.DirectionalLight(0xfff5ee, 1.6);
+key.position.set(4, 7, 6); key.castShadow = true;
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0xd0e8ff, 0.4);
+fill.position.set(-5, -1, 4);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+rim.position.set(0, -4, -3);
+scene.add(rim);
+
+const top = new THREE.PointLight(0xfff0dd, 0.7, 18);
+top.position.set(1, 5, 4);
+scene.add(top);
+
+// ── VHS GROUP ──
+const vhs = new THREE.Group();
+scene.add(vhs);
+vhs.visible = false;
+
+// Materials — hyper-realistic VHS
+const matBlack = new THREE.MeshStandardMaterial({
+  color: 0x141414, roughness: 0.72, metalness: 0.08,
+  envMapIntensity: 0.3
+});
+const matShell = new THREE.MeshStandardMaterial({
+  color: 0x1c1c1c, roughness: 0.65, metalness: 0.1
+});
+const matRidge = new THREE.MeshStandardMaterial({
+  color: 0x282828, roughness: 0.4, metalness: 0.45
+});
+const matWindow = new THREE.MeshStandardMaterial({
+  color: 0x0a0a0a, roughness: 0.3, metalness: 0.0,
+  transparent: true, opacity: 0.88
+});
+const matReelRim = new THREE.MeshStandardMaterial({
+  color: 0x3a3a3a, roughness: 0.5, metalness: 0.55
+});
+const matReelHub = new THREE.MeshStandardMaterial({
+  color: 0x888888, roughness: 0.3, metalness: 0.8
+});
+const matTape = new THREE.MeshStandardMaterial({
+  color: 0x050505, roughness: 0.9, metalness: 0.0
+});
+
+// Build label texture matching real VHS photo
+const lc = document.createElement('canvas');
+lc.width = 768; lc.height = 256;
+const lx = lc.getContext('2d');
+// Base — off-white label
+const lg = lx.createLinearGradient(0,0,0,256);
+lg.addColorStop(0,'#f2ede4'); lg.addColorStop(1,'#e8e2d8');
+lx.fillStyle = lg; lx.fillRect(0,0,768,256);
+// Top rule
+lx.fillStyle = '#c8c0b0'; lx.fillRect(0,0,768,6);
+lx.fillStyle = '#d8d0c0'; lx.fillRect(0,6,768,3);
+// Bottom rule
+lx.fillStyle = '#c8c0b0'; lx.fillRect(0,247,768,6);
+lx.fillStyle = '#d8d0c0'; lx.fillRect(0,244,768,3);
+// Main brand
+lx.fillStyle = '#0a0a0a';
+lx.font = '700 58px "Bebas Neue", Impact, sans-serif';
+lx.textAlign = 'center';
+lx.fillText('PAPER.PROD', 384, 112);
+// Subtitle
+lx.fillStyle = '#666';
+lx.font = '400 18px "Space Mono", monospace';
+lx.fillText('SS 2025  ·  LIMITED ARCHIVAL DROP', 384, 148);
+// Divider
+lx.strokeStyle = '#bbb'; lx.lineWidth = 1;
+lx.beginPath(); lx.moveTo(60,170); lx.lineTo(708,170); lx.stroke();
+// Sub info
+lx.fillStyle = '#999';
+lx.font = '400 14px "Space Mono", monospace';
+lx.fillText('MASTERED IN JOHANNESBURG  ·  VHS HI-FI STEREO', 384, 198);
+lx.fillStyle = '#aaa';
+lx.font = '400 12px "Space Mono", monospace';
+lx.fillText('paper.prod', 384, 226);
+const labelMat = new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(lc), roughness:0.78 });
+
+// ── BODY — main housing ──
+const body = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.6, 1.1), matShell);
+vhs.add(body);
+
+// Top beveled ridge (matches photo's top edge detail)
+const topRidge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 1.12), matRidge);
+topRidge.position.y = 1.19;
+vhs.add(topRidge);
+
+// Bottom edge detail
+const botRidge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 1.12), matRidge);
+botRidge.position.y = -1.25;
+vhs.add(botRidge);
+
+// Spine details (left+right edges of photo show grip pattern)
+const spineGeo = new THREE.BoxGeometry(0.38, 0.72, 1.14);
+[-2.29, 2.29].forEach(x => {
+  const sp = new THREE.Mesh(spineGeo, matBlack);
+  sp.position.set(x, -0.05, 0);
+  vhs.add(sp);
+  // Grip lines on spine
+  for (let i = -3; i <= 3; i++) {
+    const line = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 0.02, 1.16),
+      new THREE.MeshStandardMaterial({color:0x0d0d0d, roughness:0.9})
+    );
+    line.position.set(x, i*0.11, 0);
+    vhs.add(line);
+  }
+});
+
+// ── LABEL ──
+const labelMesh = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.28, 0.02), labelMat);
+labelMesh.position.set(0, 0.22, 0.57);
+vhs.add(labelMesh);
+
+// ── TAPE WINDOW (recessed dark area at bottom) ──
+// Outer frame
+const winFrame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.68, 0.05), matBlack);
+winFrame.position.set(0, -0.76, 0.55);
+vhs.add(winFrame);
+// Window glass
+const winGlass = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.52, 0.03), matWindow);
+winGlass.position.set(0, -0.76, 0.57);
+vhs.add(winGlass);
+// Tape path between reels (thin dark strip)
+const tapePath = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.01), matTape);
+tapePath.position.set(0, -0.92, 0.6);
+vhs.add(tapePath);
+
+// ── REELS (accurate to photo: left larger, right smaller) ──
+function makeReel(x, outerR, innerR, tapeR, pos) {
+  const g = new THREE.Group();
+  // Outer rim
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(outerR,outerR,0.09,36), matReelRim);
+  outer.rotation.x = Math.PI/2;
+  // Hub (silver center)
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(innerR,innerR,0.12,24), matReelHub);
+  hub.rotation.x = Math.PI/2;
+  // Tape spool
+  const tape = new THREE.Mesh(new THREE.CylinderGeometry(tapeR,tapeR,0.07,36), matTape);
+  tape.rotation.x = Math.PI/2;
+  // Spokes (3 arms connecting hub to rim)
+  for(let i=0;i<3;i++){
+    const spokeGeo = new THREE.BoxGeometry(outerR*0.8, 0.06, 0.04);
+    const spoke = new THREE.Mesh(spokeGeo, matReelRim);
+    spoke.rotation.z = (i/3)*Math.PI*2;
+    spoke.position.z = -0.01;
+    g.add(spoke);
+  }
+  g.add(outer); g.add(hub); g.add(tape);
+  g.position.set(pos, -0.74, 0.57);
+  return g;
+}
+const reel1 = makeReel(0, 0.28, 0.09, 0.2, -0.78); // left, larger
+const reel2 = makeReel(0, 0.22, 0.07, 0.12, 0.78); // right, smaller (more tape wound)
+vhs.add(reel1); vhs.add(reel2);
+
+// Bottom center notch/guide
+const notch = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.16, 1.15), matBlack);
+notch.position.y = -1.26;
+vhs.add(notch);
+
+// Initial transform — floating with slight angle
+vhs.rotation.set(0.15, -0.35, 0.05);
+vhs.position.set(0, 0, 0);
+
+// ── ANIMATION STATE ──
+let raf = null;
+let mx=0, my=0;
+let animPhase = 'float'; // float | insert | done
+let insertT = 0;
+const floatOrigin = new THREE.Vector3(0, 0, 0);
+const tvSlotPos = new THREE.Vector3(0, -2.8, -0.5); // move down toward slot
+
+document.addEventListener('mousemove', e=>{
+  mx = (e.clientX/W()-0.5)*2;
+  my = (e.clientY/H()-0.5)*2;
+});
+
+function lerp(a,b,t){return a+(b-a)*t}
+function easeOut3(t){return 1-Math.pow(1-t,3)}
+function easeInOut3(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+
+function renderLoop(){
+  raf = requestAnimationFrame(renderLoop);
+  const ft = Date.now()*0.001;
+
+  if(animPhase === 'float'){
+    vhs.position.y = floatOrigin.y + Math.sin(ft*1.1)*0.14;
+    vhs.position.x = floatOrigin.x + Math.sin(ft*0.7)*0.04;
+    vhs.rotation.y = lerp(vhs.rotation.y, -0.35 + mx*0.22, 0.04);
+    vhs.rotation.x = lerp(vhs.rotation.x, 0.15 - my*0.1, 0.04);
+    vhs.rotation.z = lerp(vhs.rotation.z, 0.05 + mx*0.03, 0.04);
+    // Spin reels
+    reel1.rotation.z += 0.016;
+    reel2.rotation.z -= 0.013;
+  }
+
+  if(animPhase === 'insert'){
+    insertT = Math.min(insertT + 0.008, 1);
+    const e = easeInOut3(insertT);
+    // Move toward slot: scale down, rotate to horizontal, move down
+    vhs.position.y = lerp(floatOrigin.y, tvSlotPos.y, e);
+    vhs.position.z = lerp(0, tvSlotPos.z, e);
+    vhs.scale.setScalar(lerp(1, 0.38, e));
+    vhs.rotation.x = lerp(0.15, -Math.PI*0.5, e); // flip to horizontal to enter slot
+    vhs.rotation.y = lerp(vhs.rotation.y, 0, e*0.1);
+    // Spin reels faster
+    reel1.rotation.z += 0.06;
+    reel2.rotation.z -= 0.05;
+    if(insertT >= 1) animPhase = 'done';
+  }
+
+  renderer.render(scene, cam);
+}
+
+window.addEventListener('resize',()=>{
+  cam.aspect = W()/H();
+  cam.updateProjectionMatrix();
+  renderer.setSize(W(),H());
+});
+
+/* ═══════════════════════════════════════
+   GATE
+═══════════════════════════════════════ */
+function openGate(){
+  document.getElementById('gate').classList.add('open');
+  setTimeout(()=>document.getElementById('g-email').focus(), 100);
+}
+document.getElementById('gate').addEventListener('click', e=>{
+  if(e.target===document.getElementById('gate')) document.getElementById('gate').classList.remove('open');
+});
+
+async function submitGate(){
+  const email = document.getElementById('g-email').value;
+  const checked = document.getElementById('g-age').checked;
+  const err = document.getElementById('g-err');
+  const panel = document.getElementById('gate-panel');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!checked){
+    err.style.display='block';
+    panel.style.animation='none';
+    await wait(10);
+    panel.style.animation='shake 0.4s ease';
+    return;
+  }
+  err.style.display='none';
+  document.getElementById('gate').classList.remove('open');
+  await wait(400);
+  beginCinematicSequence();
+}
+
+// Shake keyframe
+const sk=document.createElement('style');
+sk.textContent=`@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}`;
+document.head.appendChild(sk);
+
+/* ═══════════════════════════════════════
+   CINEMATIC SEQUENCE
+═══════════════════════════════════════ */
+async function beginCinematicSequence(){
+  const landing = document.getElementById('landing');
+  const bgScroll = document.getElementById('bg-scroll');
+  const cinema = document.getElementById('cinema');
+  const threeCvs = document.getElementById('three-canvas');
+  const filmBar = document.getElementById('film-bar');
+  const darkRoom = document.getElementById('dark-room');
+  const roomTv = document.getElementById('room-tv');
+  const roomStatic = document.getElementById('room-static');
+  const roomGlow = document.getElementById('room-glow');
+  const roomLed = document.getElementById('room-led');
+  const roomSlot = document.getElementById('room-slot');
+  const wallProj = document.getElementById('wall-proj');
+  const projBeam = document.getElementById('proj-beam-wrap');
+  const ceilGlow = document.getElementById('room-ceiling');
+  const wallBrand = document.getElementById('wall-brand');
+  const wallSub = document.getElementById('wall-sub');
+  const wallCode = document.getElementById('wall-code');
+  const cinMsg = document.getElementById('cinema-msg');
+
+  function msg(text, dur){
+    cinMsg.textContent=text;
+    cinMsg.style.opacity='1';
+    return wait(dur).then(()=>{cinMsg.style.opacity='0';return wait(500);});
+  }
+
+  // ── PHASE 1: VHS tape appears floating, POV ──
+  // Fade out landing
+  landing.style.transition='opacity 0.9s ease';
+  landing.style.opacity='0';
+  bgScroll.style.transition='opacity 0.9s ease';
+  bgScroll.style.opacity='0';
+  await wait(600);
+
+  // Show THREE canvas + VHS
+  threeCvs.style.transition='opacity 0.7s ease';
+  threeCvs.style.opacity='1';
+  vhs.visible=true;
+  renderLoop();
+
+  // Cinematic black shows
+  cinema.style.transition='opacity 0.8s ease';
+  cinema.classList.add('show');
+  await wait(400);
+
+  // Film bar slides in
+  filmBar.style.transition='opacity 0.6s ease';
+  filmBar.style.opacity='1';
+  await wait(600);
+
+  await msg('LOADING YOUR ARCHIVE...', 2000);
+  await wait(300);
+
+  // ── PHASE 2: VHS inserts into TV (POV — tape moves toward us/slot) ──
+  await msg('INSERT TAPE', 1200);
+  await wait(200);
+
+  // Switch to insert mode — VHS drifts toward lower center (the slot)
+  animPhase = 'insert';
+  insertT = 0;
+
+  // Halfway through insertion, flash the slot
+  await wait(1200);
+
+  // Flash effect as tape enters
+  const flash = document.createElement('div');
+  flash.style.cssText='position:fixed;inset:0;z-index:65;background:rgba(255,255,255,0.12);pointer-events:none;';
+  document.body.appendChild(flash);
+  await wait(80); flash.style.opacity='0';
+  flash.style.transition='opacity 0.3s'; await wait(350);
+  flash.remove();
+
+  await wait(600);
+
+  // ── PHASE 3: THREE canvas hides (tape is in the machine) ──
+  threeCvs.style.transition='opacity 0.5s ease';
+  threeCvs.style.opacity='0';
+  cancelAnimationFrame(raf);
+
+  await msg('TAPE LOADED ✓', 1200);
+
+  // ── PHASE 4: DARK ROOM reveals (we're now sitting in front of TV) ──
+  darkRoom.style.transition='opacity 1.2s ease';
+  darkRoom.style.opacity='1';
+
+  await wait(900);
+  await msg('POWERING ON...', 1000);
+
+  // VCR LED on
+  roomLed.classList.add('on');
+
+  // TV powers on — CRT flash sequence
+  await wait(300);
+  // Static burst
+  roomStatic.style.transition='opacity 0.15s';
+  roomStatic.style.opacity='0.9';
+  // Animate static with JS
+  let staticAnim = setInterval(()=>{
+    roomStatic.style.backgroundPosition=`${Math.random()*200-100}px ${Math.random()*200-100}px`;
+  },80);
+  roomStatic.style.backgroundImage="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
+
+  await wait(1400);
+
+  // CRT snap-on effect
+  clearInterval(staticAnim);
+  roomStatic.style.transition='opacity 0.2s';
+  roomStatic.style.opacity='0';
+  await wait(100);
+
+  // Green glow pulses on — screen lights up
+  document.getElementById('room-tv-screen').style.background=
+    'radial-gradient(ellipse at center, #0a1a0a 0%, #030503 100%)';
+  roomGlow.style.transition='opacity 0.8s ease';
+  roomGlow.style.opacity='1';
+
+  await wait(600);
+  await msg('PLAYING...', 900);
+
+  // ── PHASE 5: PROJECTION — camera "pulls back", room revealed ──
+  // The room TV gets smaller as we "move back" giving projection room
+  roomTv.style.transition='transform 2s cubic-bezier(0.16,1,0.3,1)';
+  roomTv.style.transform='translateX(-50%) scale(0.72) translateY(20px)';
+
+  await wait(500);
+
+  // Ceiling light starts
+  ceilGlow.style.opacity='1';
+
+  await wait(800);
+
+  // ── PHASE 6: PROJECTION BEAM ──
+  projBeam.style.opacity='1';
+  await wait(600);
+
+  await msg('PROJECTING...', 1200);
+
+  // ── PHASE 7: WALL CONTENT MATERIALIZES ──
+  wallProj.style.opacity='1';
+  await wait(600);
+
+  // Brand flickers in — like a tape starting
+  for(let i=0;i<6;i++){
+    wallBrand.style.opacity = i%2===0 ? '0.1' : '0.7';
+    await wait(80+i*20);
+  }
+  wallBrand.style.transition='opacity 0.8s ease';
+  wallBrand.style.opacity='1';
+
+  await wait(500);
+  wallSub.style.transition='opacity 1s ease';
+  wallSub.style.opacity='1';
+
+  await wait(400);
+  wallCode.style.transition='opacity 1s ease';
+  wallCode.style.opacity='1';
+
+  await wait(1600);
+  await msg('ENTERING YOUR ARCHIVE...', 2000);
+
+  // ── PHASE 8: WALL PROJECTION EXPANDS — swallows screen ──
+  const ws = document.querySelector('.wall-surface');
+  ws.style.transition='transform 1.4s cubic-bezier(0.85,0,0.15,1), border-radius 1.4s, box-shadow 1.4s';
+  ws.style.transform='scale(8)';
+  ws.style.borderRadius='0';
+  ws.style.boxShadow='none';
+
+  await wait(700);
+
+  // Main site fades in through the white projection
+  document.getElementById('main-site').classList.add('visible');
+
+  await wait(700);
+
+  // Cinema out
+  cinema.style.transition='opacity 0.8s ease';
+  cinema.style.opacity='0';
+  await wait(900);
+  cinema.classList.remove('show');
+  cinema.style.display='none';
+  landing.style.display='none';
+}
+</script>
+</body>
+</html>
